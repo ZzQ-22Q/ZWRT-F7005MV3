@@ -1,0 +1,11 @@
+--- a/package/utils/fwupdate/files/fwupdate.uc
++++ b/package/utils/fwupdate/files/fwupdate.uc
+@@ -195,7 +195,7 @@
+ function release_image(rel, dev) {
+ 	for (let a in rel.assets || []) {
+ 		let name = a.name || '';
+-		let m = match(name, /-(r[0-9]+(\+[0-9]+)?-[0-9a-f]+)\.bin$/);
++		let m = match(name, /[-. ](r[0-9]+(\+[0-9]+)?-[0-9a-f]+)\.bin$/);
+ 
+ 		if (!m || !model_matches(name, dev.keys, dev.source != 'manual'))
+ 			continue;

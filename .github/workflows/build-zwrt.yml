@@ -67,12 +67,21 @@ jobs:
           echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
           echo "tag=zwrt-${DATE}-${SHA}" >> "$GITHUB_OUTPUT"
           
-      # fwupdate.uc补丁，以适配形如'ZWRT 25.12-SNAPSHOT r39175-13e8d55d50.bin'固件名，方便在线更新
+      # fwupdate补丁，以适配形如'ZWRT 25.12-SNAPSHOT r39175-13e8d55d50.bin'固件名，方便在线更新
       - name: Apply fwupdate asset-name compatibility patch
         run: |
           git -C zwrt apply --check "$PWD/patches/fwupdate-allow-asset-separator.patch"
           git -C zwrt apply "$PWD/patches/fwupdate-allow-asset-separator.patch"
           grep -Fq 'match(name, /[-. ](r[0-9]' zwrt/package/utils/fwupdate/files/fwupdate.uc
+          ! grep -Fq 'Device model keyword' zwrt/package/utils/luci-app-fwupdate/htdocs/luci-static/resources/view/system/fwupdate.js
+
+      # 修改fwupdate默认仓库为'ZzQ-22Q/ZWRT-F7005MV3'
+      - name: Set fwupdate default repository
+        run: |
+          git -C zwrt apply --check "$PWD/patches/fwupdate-default-repo.patch"
+          git -C zwrt apply "$PWD/patches/fwupdate-default-repo.patch"
+          grep -Fq "const DEFAULT_REPO = 'ZzQ-22Q/ZWRT-F7005MV3';" zwrt/package/utils/fwupdate/files/fwupdate.uc
+          grep -Fq "option repo 'ZzQ-22Q/ZWRT-F7005MV3'" zwrt/package/utils/fwupdate/files/fwupdate.config
 
       # 必须在 git clone 之后恢复缓存，否则非空 zwrt/ 目录会导致 git clone 失败
       - name: Restore ccache & dl cache

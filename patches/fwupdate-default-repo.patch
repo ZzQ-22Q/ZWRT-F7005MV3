@@ -1,0 +1,21 @@
+--- a/package/utils/fwupdate/files/fwupdate.uc
++++ b/package/utils/fwupdate/files/fwupdate.uc
+@@ -31,7 +31,7 @@
+ const CHECK_FILE = STATE_DIR + '/check.json';
+ const DOWNLOAD_FILE = STATE_DIR + '/download.json';
+ const IMAGE = STATE_DIR + '/firmware.bin';
+-const DEFAULT_REPO = 'cnjn/immortalwrt';
++const DEFAULT_REPO = 'ZzQ-22Q/ZWRT-F7005MV3';
+ const MAX_RELEASES = 100;
+ const CHECK_INTERVAL = 86400;
+ const RETRY_INTERVAL = 3600;
+--- a/package/utils/fwupdate/files/fwupdate.config
++++ b/package/utils/fwupdate/files/fwupdate.config
+@@ -1,6 +1,6 @@
+ config fwupdate 'main'
+ 	option auto_check '1'
+-	option repo 'cnjn/immortalwrt'
++	option repo 'ZzQ-22Q/ZWRT-F7005MV3'
+ 	# Single keyword to match the firmware image name for this device.
+ 	# Leave empty to auto-detect from /tmp/sysinfo/board_name and /tmp/sysinfo/model.
+ 	#option device_match ''

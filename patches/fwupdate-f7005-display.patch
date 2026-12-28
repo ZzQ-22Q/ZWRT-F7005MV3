@@ -1,0 +1,52 @@
+--- a/package/utils/fwupdate/files/fwupdate.uc
++++ b/package/utils/fwupdate/files/fwupdate.uc
+@@ -87,33 +87,9 @@
+ }
+ 
+ function device_model(cfg) {
+-	if (cfg.device_match) {
+-		let key = normalize_model(cfg.device_match);
+-
+-		return { display: cfg.device_match, source: 'manual', keys: key ? [ key ] : [] };
+-	}
+-
+-	let board = read_first_line('/tmp/sysinfo/board_name');
+-	let model = read_first_line('/tmp/sysinfo/model');
+-	let keys = [];
+-
+-	for (let cand in [ board, model ]) {
+-		let key = normalize_model(cand);
+-		let seen = false;
+-
+-		for (let existing in keys)
+-			if (existing == key)
+-				seen = true;
+-
+-		if (key && !seen)
+-			push(keys, key);
+-	}
+-
+-	return {
+-		display: model || board || '',
+-		source: 'auto',
+-		keys: keys
+-	};
++	// All images from this fork start with "ZWRT".  Match that token and
++	// display the model name used by this build.
++	return { display: 'ZTE-F7005MV3', source: 'manual', keys: [ 'zwrt' ] };
+ }
+ 
+ function parse_revision(rev) {
+--- a/package/utils/luci-app-fwupdate/htdocs/luci-static/resources/view/system/fwupdate.js
++++ b/package/utils/luci-app-fwupdate/htdocs/luci-static/resources/view/system/fwupdate.js
+@@ -277,10 +277,6 @@
+ 		o.default = '1';
+ 		o.rmempty = false;
+ 
+-		o = s.option(form.Value, 'device_match', _('Device model keyword'),
+-			_('Only firmware images whose name contains this keyword are considered. Leave empty to auto-detect from /tmp/sysinfo/board_name and /tmp/sysinfo/model.'));
+-		o.placeholder = data[0].model || '–';
+-
+ 		o = s.option(form.Value, 'repo', _('GitHub repository'));
+ 		o.placeholder = 'cnjn/immortalwrt';
+ 

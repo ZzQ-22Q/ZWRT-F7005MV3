@@ -49,4 +49,4 @@
 -
  		o = s.option(form.Value, 'repo', _('GitHub repository'));
  		o.placeholder = 'cnjn/immortalwrt';
-		
+ 

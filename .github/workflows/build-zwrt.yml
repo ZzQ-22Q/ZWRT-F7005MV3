@@ -64,6 +64,7 @@ jobs:
           GETVER=$(cd zwrt && bash scripts/getver.sh)
           SHA=$(git -C zwrt rev-parse --short HEAD)
           DATE=$(TZ='Asia/Shanghai' date +'%Y%m%d')
+          echo "getver=${GETVER}" >> "$GITHUB_OUTPUT"
           echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
           echo "tag=zwrt-${DATE}-${SHA}" >> "$GITHUB_OUTPUT"
           
@@ -73,6 +74,13 @@ jobs:
           git -C zwrt apply --check "$PWD/patches/fwupdate-allow-asset-separator.patch"
           git -C zwrt apply "$PWD/patches/fwupdate-allow-asset-separator.patch"
           grep -Fq 'match(name, /[-. ](r[0-9]' zwrt/package/utils/fwupdate/files/fwupdate.uc
+
+      # 删除机型匹配关键词，默认ZTE-F7005MV3
+      - name: Apply F7005 fwupdate display patch
+        run: |
+          git -C zwrt apply --check "$PWD/patches/fwupdate-f7005-display.patch"
+          git -C zwrt apply "$PWD/patches/fwupdate-f7005-display.patch"
+          grep -Fq "display: 'ZTE-F7005MV3'" zwrt/package/utils/fwupdate/files/fwupdate.uc
           ! grep -Fq 'Device model keyword' zwrt/package/utils/luci-app-fwupdate/htdocs/luci-static/resources/view/system/fwupdate.js
 
       # 修改fwupdate默认仓库为'ZzQ-22Q/ZWRT-F7005MV3'

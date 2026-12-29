@@ -33,7 +33,7 @@
 -	};
 +	// All images from this fork start with "ZWRT".  Match that token and
 +	// display the model name used by this build.
-+	return { display: 'ZTE-F7005MV3', source: 'manual', keys: [ 'zwrt' ] };
++	return { display: 'ZTE ZXHN F7005MV3', source: 'manual', keys: [ 'zwrt' ] };
  }
  
  function parse_revision(rev) {

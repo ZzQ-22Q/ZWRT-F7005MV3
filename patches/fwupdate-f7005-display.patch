@@ -48,5 +48,5 @@
 -		o.placeholder = data[0].model || '–';
 -
  		o = s.option(form.Value, 'repo', _('GitHub repository'));
- 		o.placeholder = 'ZzQ-22Q/ZWRT-F7005MV3';
+ 		o.placeholder = 'cnjn/immortalwrt';
  

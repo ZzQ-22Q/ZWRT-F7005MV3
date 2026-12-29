@@ -75,7 +75,7 @@ jobs:
           git -C zwrt apply "$PWD/patches/fwupdate-allow-asset-separator.patch"
           grep -Fq 'match(name, /[-. ](r[0-9]' zwrt/package/utils/fwupdate/files/fwupdate.uc
 
-      # 删除机型匹配关键词，默认ZTE-F7005MV3
+      # 删除机型匹配关键词，默认ZTE ZXHN F7005MV3
       - name: Apply F7005 fwupdate display patch
         run: |
           git -C zwrt apply --check "$PWD/patches/fwupdate-f7005-display.patch"

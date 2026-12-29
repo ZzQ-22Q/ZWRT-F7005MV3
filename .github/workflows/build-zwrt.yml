@@ -80,7 +80,7 @@ jobs:
         run: |
           git -C zwrt apply --check "$PWD/patches/fwupdate-f7005-display.patch"
           git -C zwrt apply "$PWD/patches/fwupdate-f7005-display.patch"
-          grep -Fq "display: 'ZTE-F7005MV3'" zwrt/package/utils/fwupdate/files/fwupdate.uc
+          grep -Fq "display: 'ZTE ZXHN F7005MV3'" zwrt/package/utils/fwupdate/files/fwupdate.uc
           ! grep -Fq 'Device model keyword' zwrt/package/utils/luci-app-fwupdate/htdocs/luci-static/resources/view/system/fwupdate.js
 
       # 修改fwupdate默认仓库为'ZzQ-22Q/ZWRT-F7005MV3'
